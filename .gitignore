@@ -1,0 +1,3 @@
+# Generated deployment artifacts can contain environment-specific security data.
+/backups/
+/evidence/

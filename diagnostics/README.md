@@ -16,13 +16,14 @@ and verified.
 - `get_permissions.ps1`: development-time GPO report permission inspection.
 - `get_acls.ps1`: incomplete development scratch helper retained only for historical completeness.
 
-The supported operational entry points remain in the package root:
+The supported operational entry points are in the package `scripts/` directory:
 
 ```text
-01-Preflight.ps1
-02-Deploy.ps1
-03-Validate.ps1
-04-Rollback.ps1
+scripts/
+|-- 01-Preflight.ps1
+|-- 02-Deploy.ps1
+|-- 03-Validate.ps1
+`-- 04-Rollback.ps1
 ```
 
 Do not use the diagnostic helpers as deployment automation. Historical reports

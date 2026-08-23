@@ -11,7 +11,7 @@ connectivity, effective audit policy, and browser registry policy targets.
 Optional JSON evidence path. Defaults to the package evidence directory.
 
 .EXAMPLE
-.\01-Preflight.ps1
+.\scripts\01-Preflight.ps1
 
 .NOTES
 Run from elevated Windows PowerShell with domain GPO read access.
@@ -24,7 +24,8 @@ param([string] $OutputPath)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
-Import-Module (Join-Path $PSScriptRoot 'AuditPolicy.Common.psm1') -Force
+$packageRoot = Split-Path -Parent $PSScriptRoot
+Import-Module (Join-Path $packageRoot 'AuditPolicy.Common.psm1') -Force
 $config = Get-AuditPackageConfiguration
 
 Assert-ElevatedSession
@@ -73,7 +74,7 @@ $result = [pscustomobject]@{
 }
 
 if (-not $OutputPath) {
-    $evidence = Join-Path $PSScriptRoot 'evidence'
+    $evidence = Join-Path $packageRoot 'evidence'
     New-Item -ItemType Directory -Path $evidence -Force | Out-Null
     $OutputPath = Join-Path $evidence ("preflight-{0}.json" -f (Get-Date -Format 'yyyyMMdd-HHmmss'))
 }

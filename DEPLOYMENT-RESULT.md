@@ -96,4 +96,4 @@ evidence\validation-20260823-154035.json
 ```
 
 The `evidence/` directory also contains the original effective audit-policy and
-registry-security-descriptor baselines used by `04-Rollback.ps1`.
+registry-security-descriptor baselines used by `scripts/04-Rollback.ps1`.

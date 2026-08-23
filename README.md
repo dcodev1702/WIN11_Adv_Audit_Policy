@@ -112,10 +112,10 @@ low on typical workstations, but volume increases if the workstation hosts busy 
 
 - `AuditPolicyConfig.psd1`: audited subcategories, GUIDs, target computer, and GPO configuration.
 - `AuditPolicy.Common.psm1`: shared validation and GPO artifact functions.
-- `01-Preflight.ps1`: read-only domain, scope, connectivity, and policy checks.
-- `02-Deploy.ps1`: evidence capture, GPO creation, linking, filtering, backup, refresh, and validation.
-- `03-Validate.ps1`: GPO/effective-policy/SACL validation and optional event 4657 test.
-- `04-Rollback.ps1`: GPO removal and restoration from captured pre-change evidence.
+- `scripts/01-Preflight.ps1`: read-only domain, scope, connectivity, and policy checks.
+- `scripts/02-Deploy.ps1`: evidence capture, GPO creation, linking, filtering, backup, refresh, and validation.
+- `scripts/03-Validate.ps1`: GPO/effective-policy/SACL validation and optional event 4657 test.
+- `scripts/04-Rollback.ps1`: GPO removal and restoration from captured pre-change evidence.
 - `evidence/`: generated before/after evidence.
 - `backups/`: generated GPO backups.
 - `diagnostics/`: point-in-time GPO/RSOP reports and helper scripts produced during implementation and troubleshooting.
@@ -126,8 +126,8 @@ Run from elevated Windows PowerShell:
 
 ```powershell
 Set-Location .\WIN11_Adv_Audit_Policy
-.\01-Preflight.ps1
-.\02-Deploy.ps1
+.\scripts\01-Preflight.ps1
+.\scripts\02-Deploy.ps1
 ```
 
 The initial deployment completed on August 23, 2026. See
@@ -143,7 +143,7 @@ Run the complete validation, including temporary browser-policy registry values
 and Security event 4657 checks:
 
 ```powershell
-.\03-Validate.ps1
+.\scripts\03-Validate.ps1
 ```
 
 The validation values are named `_RCCE_AuditValidation` and are removed immediately.
@@ -155,7 +155,7 @@ artifacts in an approved evidence location.
 ## ↩️ Rollback
 
 ```powershell
-.\04-Rollback.ps1 -ConfirmRollback
+.\scripts\04-Rollback.ps1 -ConfirmRollback
 ```
 
 Rollback backs up and removes only this package's GPO, refreshes computer policy,

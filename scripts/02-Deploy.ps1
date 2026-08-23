@@ -16,7 +16,7 @@ Updates a GPO with the configured name instead of stopping when it exists.
 Creates the domain policy without immediately refreshing computer policy locally.
 
 .EXAMPLE
-.\02-Deploy.ps1
+.\scripts\02-Deploy.ps1
 
 .NOTES
 Run from elevated Windows PowerShell as a principal authorized to create, link,
@@ -33,7 +33,8 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
-Import-Module (Join-Path $PSScriptRoot 'AuditPolicy.Common.psm1') -Force
+$packageRoot = Split-Path -Parent $PSScriptRoot
+Import-Module (Join-Path $packageRoot 'AuditPolicy.Common.psm1') -Force
 $config = Get-AuditPackageConfiguration
 
 Assert-ElevatedSession
@@ -49,7 +50,7 @@ if ($existing -and -not $UpdateExisting) {
     throw "GPO '$($config.GpoName)' already exists. Use -UpdateExisting only after reviewing the existing policy."
 }
 
-$evidenceDirectory = Join-Path $PSScriptRoot 'evidence'
+$evidenceDirectory = Join-Path $packageRoot 'evidence'
 $originalBaseline = Get-ChildItem -Path $evidenceDirectory -Filter 'audit-policy-before-*.csv' -ErrorAction SilentlyContinue | Select-Object -First 1
 if (-not $originalBaseline) {
     Save-PreChangeEvidence -Configuration $config -EvidenceDirectory $evidenceDirectory
@@ -106,7 +107,7 @@ if ($inheritance.GpoLinks.DisplayName -notcontains $config.GpoName) {
     New-GPLink -Guid $gpo.Id -Target $config.TargetOu -LinkEnabled Yes -Domain $config.DomainName -Server $config.DomainController | Out-Null
 }
 
-$backupDirectory = Join-Path $PSScriptRoot 'backups'
+$backupDirectory = Join-Path $packageRoot 'backups'
 New-Item -ItemType Directory -Path $backupDirectory -Force | Out-Null
 Backup-GPO -Guid $gpo.Id -Path $backupDirectory -Domain $config.DomainName -Server $config.DomainController | Out-Null
 

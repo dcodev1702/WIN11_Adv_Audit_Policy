@@ -12,10 +12,10 @@ removes a temporary value under each browser policy root and checks event 4657.
 Skips the controlled temporary registry-value test.
 
 .EXAMPLE
-.\03-Validate.ps1
+.\scripts\03-Validate.ps1
 
 .EXAMPLE
-.\03-Validate.ps1 -SkipEventTest
+.\scripts\03-Validate.ps1 -SkipEventTest
 
 .NOTES
 Run elevated. The event test uses a temporary value named
@@ -29,7 +29,8 @@ param([switch] $SkipEventTest)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
-Import-Module (Join-Path $PSScriptRoot 'AuditPolicy.Common.psm1') -Force
+$packageRoot = Split-Path -Parent $PSScriptRoot
+Import-Module (Join-Path $packageRoot 'AuditPolicy.Common.psm1') -Force
 $config = Get-AuditPackageConfiguration
 
 Assert-ElevatedSession
@@ -119,7 +120,7 @@ $result = [pscustomobject]@{
     Failures           = $failures
 }
 
-$evidence = Join-Path $PSScriptRoot 'evidence'
+$evidence = Join-Path $packageRoot 'evidence'
 New-Item -ItemType Directory -Path $evidence -Force | Out-Null
 $result | ConvertTo-Json -Depth 10 | Set-Content -Path (Join-Path $evidence ("validation-{0}.json" -f (Get-Date -Format 'yyyyMMdd-HHmmss'))) -Encoding utf8
 $result

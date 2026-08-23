@@ -12,7 +12,7 @@ Domain Policy GPOs.
 Required safety switch acknowledging GPO removal and local state restoration.
 
 .EXAMPLE
-.\04-Rollback.ps1 -ConfirmRollback
+.\scripts\04-Rollback.ps1 -ConfirmRollback
 
 .NOTES
 Run elevated as a principal authorized to remove the package-managed GPO.
@@ -25,7 +25,8 @@ param([switch] $ConfirmRollback)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
-Import-Module (Join-Path $PSScriptRoot 'AuditPolicy.Common.psm1') -Force
+$packageRoot = Split-Path -Parent $PSScriptRoot
+Import-Module (Join-Path $packageRoot 'AuditPolicy.Common.psm1') -Force
 $config = Get-AuditPackageConfiguration
 
 Assert-ElevatedSession
@@ -34,7 +35,7 @@ if (-not $ConfirmRollback) {
     throw 'Specify -ConfirmRollback to authorize rollback.'
 }
 
-$evidence = Join-Path $PSScriptRoot 'evidence'
+$evidence = Join-Path $packageRoot 'evidence'
 $auditBackup = Get-ChildItem -Path $evidence -Filter 'audit-policy-before-*.csv' | Sort-Object LastWriteTime | Select-Object -First 1
 $aclBackup = Get-ChildItem -Path $evidence -Filter 'registry-acl-before-*.json' | Sort-Object LastWriteTime | Select-Object -First 1
 if (-not $auditBackup -or -not $aclBackup) {
@@ -43,7 +44,7 @@ if (-not $auditBackup -or -not $aclBackup) {
 
 $gpo = Get-GPO -Name $config.GpoName -Domain $config.DomainName -ErrorAction SilentlyContinue
 if ($gpo -and $PSCmdlet.ShouldProcess($config.GpoName, 'Backup and remove GPO')) {
-    $rollbackBackup = Join-Path $PSScriptRoot 'backups\rollback'
+    $rollbackBackup = Join-Path $packageRoot 'backups\rollback'
     New-Item -ItemType Directory -Path $rollbackBackup -Force | Out-Null
     Backup-GPO -Guid $gpo.Id -Path $rollbackBackup -Domain $config.DomainName -Server $config.DomainController | Out-Null
     Remove-GPO -Guid $gpo.Id -Domain $config.DomainName -Server $config.DomainController

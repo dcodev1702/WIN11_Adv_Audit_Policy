@@ -1,7 +1,8 @@
 # Windows 11 advanced audit policy
 
 [![Windows 11](https://img.shields.io/badge/Windows_11-0078D4?style=for-the-badge&logo=windows11&logoColor=white)](https://www.microsoft.com/windows/windows-11)
-[![Group Policy](https://img.shields.io/badge/Group_Policy-00A4EF?style=for-the-badge&logo=microsoft&logoColor=white)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview)
+[![Group Policy](https://img.shields.io/badge/GROUP_POLICY-7FBA00?style=for-the-badge&logo=microsoft&logoColor=white)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview)
+[![Active Directory](https://img.shields.io/badge/ACTIVE_DIRECTORY-F25022?style=for-the-badge&logo=microsoft&logoColor=white)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview)
 [![PowerShell](https://img.shields.io/badge/PowerShell-012456?style=for-the-badge&logo=powershell&logoColor=white)](https://learn.microsoft.com/en-us/powershell/)
 
 > [!IMPORTANT]
@@ -168,3 +169,5 @@ and restores the captured pre-change audit policy and registry descriptors.
 - [Audit Detailed File Share](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-detailed-file-share)
 - [Event 4657](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4657)
 - [[MS-GPAC] Group Policy: Audit Configuration Extension](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-gpac/)
+
+*This project was co-created with GitHub Copilot (ChatGPT 5.6 Sol).*

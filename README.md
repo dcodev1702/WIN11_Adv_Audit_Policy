@@ -1,4 +1,4 @@
-# Windows 11 advanced audit policy
+# Windows 11 Advanced Audit Policy
 
 [![Windows 11](https://img.shields.io/badge/Windows_11-0078D4?style=for-the-badge&logo=windows11&logoColor=white)](https://www.microsoft.com/windows/windows-11)
 [![Group Policy](https://img.shields.io/badge/GROUP_POLICY-7FBA00?style=for-the-badge&logo=microsoft&logoColor=white)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview)
